@@ -1,10 +1,9 @@
 TITLE, "Oracle 拡張特化 ネイティブ SQL サンプル (v$version / user_tables)"
 ; Oracle 単一 SQL は末尾セミコロンなし（拡張文法チェック準拠）
 COMMAND, "ORACLE_NATIVE_DIAG"
-,PARAM, "PROFILE_NAME"
-,SEQUENCE, 010, Param_Set, "PROFILE_NAME", "MES_Oracle"
-,SEQUENCE, 020, Db_Open, "$PROFILE_NAME$"
-,SEQUENCE, 030, Db_NativeSql, "oracle", "SELECT banner FROM v$version FETCH FIRST 5 ROWS ONLY", "Query"
-,SEQUENCE, 040, Db_NativeSql, "oracle", "SELECT table_name, num_rows FROM user_tables ORDER BY table_name", "Query"
-,SEQUENCE, 050, Db_Close
-,SEQUENCE, 060, Exit
+,PARAM, PROFILE_NAME, Text, "接続プロファイル名", "MES_Oracle_Prod"
+,SEQUENCE, 010, Db_Open, "$PROFILE_NAME$"
+,SEQUENCE, 020, Db_NativeSql, "oracle", "SELECT banner FROM v$version FETCH FIRST 5 ROWS ONLY", "Query"
+,SEQUENCE, 030, Db_NativeSql, "oracle", "SELECT table_name, num_rows FROM user_tables ORDER BY table_name", "Query"
+,SEQUENCE, 040, Db_Close
+,SEQUENCE, 050, Exit

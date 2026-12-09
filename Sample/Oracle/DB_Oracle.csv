@@ -1,10 +1,10 @@
 ﻿COMMAND, "DB_Oracle", "RESULT"
 ; Oracle Database 基幹系 MES 参照・MERGE 連携検証
-,PARAM, PROFILE, Text, "接続プロファイル", "Profile_Oracle"
+,PARAM, PROFILE, Text, "接続プロファイル", "MES_Oracle_Prod"
 ,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
 ,SEQUENCE, 010, Db_Open, "$PROFILE$", "default"
 ,SEQUENCE, 020, Db_Begin, "default", "ReadCommitted"
-,SEQUENCE, 030, Db_InsertRow, "qc_inspections", "B5:E5", "B6:E6", "ON"
+,SEQUENCE, 030, Db_InsertRow, "qc_inspections", "Sheet1!B5:E5", "Sheet1!B6:E6", "ON"
 ,SEQUENCE, 040, Db_Commit, "default"
 ,SEQUENCE, 050, Db_SelectToRange, "SELECT lot_no, status FROM lot_master FETCH FIRST 10 ROWS ONLY", "A10"
 ,SEQUENCE, 060, Db_SyncQueue, "$PROFILE$", "20"
