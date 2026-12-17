@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- ====================================================================== -->
+<!-- DBAddIn 接続プロファイル サンプル: Oracle Database (マネージド単体) (DbAnalysis.Oracle) -->
+<!-- 形式: DpapiProfileStore 標準 XML (EncryptedSecret は空文字で配布) -->
+<!-- 利用方法: DB.exe のプロパティ設定画面でパスワードを入力し DPAPI 暗号化保存してください -->
+<!-- ====================================================================== -->
+<DbProfiles>
+  <!-- 1. 書き込み・登録用プロファイル (Read-Only OFF) -->
+  <Profile Name="MES_Oracle_Prod" ProviderId="oracle" HostOrPath="ora-mes-01.factory.local" Port="1521" DatabaseName="ORCLPDB1" UserName="MES_WRITER" EncryptedSecret="" IsReadOnly="false" EnableAuditHash="true" EnableOfflineQueue="true" />
+  <!-- 2. 閲覧専用プロファイル (Read-Only ガード ON: 誤更新・誤削除を物理ブロック) -->
+  <Profile Name="MES_Oracle_RO" ProviderId="oracle" HostOrPath="ora-mes-01.factory.local" Port="1521" DatabaseName="ORCLPDB1" UserName="MES_READER" EncryptedSecret="" IsReadOnly="true" EnableAuditHash="false" EnableOfflineQueue="false" />
+</DbProfiles>
